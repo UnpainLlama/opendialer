@@ -60,7 +60,7 @@ internal fun CallButton(
         } else {
             MaterialTheme.colorScheme.onSurface
         },
-        animationSpec = spring(dampingRatio = 0.72f, stiffness = 500f),
+        animationSpec = tween(durationMillis = QuietMotion.standardMillis, easing = QuietMotion.standardEasing),
         label = "Call control content"
     )
     val stateDescription = stringResource(
