@@ -317,11 +317,13 @@ class CallNotificationManager @Inject constructor(
             val action = intent.action ?: return
             val mainCall = callManager.displayState.value.primary ?: return
 
-            if (action == INTENT_ACTION_CALL_BUTTON_CLICK_ACCEPT) {
-                callManager.answer(mainCall)
-                InCallActivity.start(context)
-            } else {
-                callManager.hangup(mainCall)
+            when (action) {
+                INTENT_ACTION_CALL_BUTTON_CLICK_ACCEPT -> {
+                    callManager.answer(mainCall)
+                    InCallActivity.start(context)
+                }
+                INTENT_ACTION_CALL_BUTTON_CLICK_DECLINE -> callManager.hangup(mainCall)
+                else -> return
             }
         }
     }
