@@ -89,7 +89,7 @@
 
         <receiver
             android:name=".feature.inCall.service.CallNotificationManager$CallButtonsListener"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="dev.alenajam.opendialer.CALL_ACCEPT" />
                 <action android:name="dev.alenajam.opendialer.CALL_DECLINE" />
