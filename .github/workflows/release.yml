@@ -140,7 +140,10 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           PAYLOAD_PATH: ${{ runner.temp }}/discord-release-payload.json
         run: |
-          test -n "$DISCORD_WEBHOOK"
+          if [ -z "$DISCORD_WEBHOOK" ]; then
+            echo "DISCORD_WEBHOOK is not configured; skipping optional Discord notification."
+            exit 0
+          fi
           curl --fail --silent --show-error --location \
             --header "Content-Type: application/json" \
             --data-binary "@$PAYLOAD_PATH" \

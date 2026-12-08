@@ -76,10 +76,10 @@ fun DisplayOptionsScreen(onNavigateBack: () -> Unit) {
                             SharedPreferenceHelper.setThemeMode(context, themeMode)
                         },
                         shape = RoundedCornerShape(
-                            topStart = if (index == 0) 20.dp else 2.dp,
-                            topEnd = if (index == 0) 20.dp else 2.dp,
-                            bottomStart = if (index == ThemeMode.entries.lastIndex) 20.dp else 2.dp,
-                            bottomEnd = if (index == ThemeMode.entries.lastIndex) 20.dp else 2.dp
+                            topStart = if (index == 0) 16.dp else 2.dp,
+                            topEnd = if (index == 0) 16.dp else 2.dp,
+                            bottomStart = if (index == ThemeMode.entries.lastIndex) 16.dp else 2.dp,
+                            bottomEnd = if (index == ThemeMode.entries.lastIndex) 16.dp else 2.dp
                         )
                     )
                 }
@@ -102,10 +102,10 @@ private fun ThemeOption(
             .selectable(selected = selected, onClick = onClick, role = Role.RadioButton),
         shape = shape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.5.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         androidx.compose.foundation.layout.Row(
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)

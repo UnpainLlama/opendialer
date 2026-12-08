@@ -1,8 +1,10 @@
 package dev.alenajam.opendialer.feature.inCall.ui
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
+import dev.alenajam.opendialer.core.common.ui.QuietMotion
+import dev.alenajam.opendialer.core.common.ui.QuietRadii
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,28 +45,23 @@ internal fun CallButton(
 ) {
     val containerColor by animateColorAsState(
         targetValue = if (isActive == true && enabled) {
-            MaterialTheme.colorScheme.primary
+            MaterialTheme.colorScheme.primaryContainer
         } else {
-            MaterialTheme.colorScheme.surfaceContainerLowest
+            MaterialTheme.colorScheme.surfaceContainerLow
         },
-        animationSpec = spring(dampingRatio = 0.72f, stiffness = 500f),
+        animationSpec = tween(durationMillis = QuietMotion.standardMillis, easing = QuietMotion.standardEasing),
         label = "Call control container"
     )
     val contentColor by animateColorAsState(
         targetValue = if (!enabled) {
             MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
         } else if (isActive == true) {
-            MaterialTheme.colorScheme.onPrimary
+            MaterialTheme.colorScheme.onPrimaryContainer
         } else {
             MaterialTheme.colorScheme.onSurface
         },
-        animationSpec = spring(dampingRatio = 0.72f, stiffness = 500f),
+        animationSpec = tween(durationMillis = QuietMotion.standardMillis, easing = QuietMotion.standardEasing),
         label = "Call control content"
-    )
-    val cornerRadius by animateDpAsState(
-        targetValue = if (isActive == true) 18.dp else 24.dp,
-        animationSpec = spring(dampingRatio = 0.68f, stiffness = 420f),
-        label = "Call control shape"
     )
     val stateDescription = stringResource(
         if (isActive == true) R.string.control_state_on else R.string.control_state_off
@@ -86,8 +83,13 @@ internal fun CallButton(
                     this.stateDescription = stateDescription
                     role = Role.Button
                 },
-            shape = RoundedCornerShape(cornerRadius),
-            color = containerColor
+            shape = RoundedCornerShape(QuietRadii.large),
+            color = containerColor,
+            border = BorderStroke(
+                width = 1.dp,
+                color = if (isActive == true && enabled) MaterialTheme.colorScheme.primary
+                else MaterialTheme.colorScheme.outlineVariant
+            )
         ) {
             Box {
                 AppIcon(

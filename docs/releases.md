@@ -25,6 +25,7 @@ keystore or any of these values.
 
 | Secret | Value |
 | --- | --- |
+| `GOOGLE_SERVICES_JSON_BASE64` | Base64-encoded Firebase `google-services.json`; required by tagged releases, optional for debug CI |
 | `ANDROID_KEYSTORE_BASE64` | Base64-encoded release keystore file |
 | `ANDROID_KEYSTORE_PASSWORD` | Keystore password |
 | `ANDROID_KEY_ALIAS` | Alias of the signing key |
@@ -39,6 +40,24 @@ base64 < release-keystore.jks | tr -d '\n'
 Copy the resulting single line into `ANDROID_KEYSTORE_BASE64`. Keep the
 original keystore backed up securely: losing it prevents signing updates that
 Android accepts as upgrades.
+
+## CI debug APKs
+
+The **Android CI** workflow runs on pushes to `main`, pull requests targeting
+`main`, and manual `workflow_dispatch` runs. It runs unit tests, lint, and
+`assembleDebug`, then uploads `OpenDialer-debug-<commit-sha>` as a GitHub
+Actions artifact with a 14-day retention period.
+
+To download it, open **Actions → Android CI → the successful workflow run →
+Artifacts**, then download the `OpenDialer-debug-<commit-sha>` artifact. The
+ZIP contains `app-debug.apk`. Debug artifacts are test builds and are **not**
+signed production releases.
+
+Debug CI can build without `GOOGLE_SERVICES_JSON_BASE64`: Firebase
+configuration restoration is skipped when the secret is absent. The tagged
+signed-release workflow still requires that secret, as well as all four
+Android signing secrets listed below. `DISCORD_WEBHOOK` is optional; release
+publication does not depend on it.
 
 ## Make a release
 
