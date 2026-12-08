@@ -1,8 +1,10 @@
 package dev.alenajam.opendialer.feature.inCall.ui
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import dev.alenajam.opendialer.core.common.ui.QuietMotion
+import dev.alenajam.opendialer.core.common.ui.QuietRadii
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,7 +49,7 @@ internal fun CallButton(
         } else {
             MaterialTheme.colorScheme.surfaceContainerLow
         },
-        animationSpec = spring(dampingRatio = 0.72f, stiffness = 500f),
+        animationSpec = tween(durationMillis = QuietMotion.standardMillis, easing = QuietMotion.standardEasing),
         label = "Call control container"
     )
     val contentColor by animateColorAsState(
@@ -81,7 +83,7 @@ internal fun CallButton(
                     this.stateDescription = stateDescription
                     role = Role.Button
                 },
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(QuietRadii.large),
             color = containerColor,
             border = BorderStroke(
                 width = 1.dp,

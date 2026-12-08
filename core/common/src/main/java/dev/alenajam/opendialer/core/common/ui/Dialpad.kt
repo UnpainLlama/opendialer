@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.alenajam.opendialer.core.common.ui.QuietSpacing
 
 @Composable
 fun Dialpad(
@@ -36,14 +37,14 @@ fun Dialpad(
     modifier: Modifier = Modifier
 ) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(QuietSpacing.x3),
         modifier = modifier.fillMaxWidth()
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(60.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(QuietSpacing.x3)
         ) {
             DigitButton(
                 digit = '1',
@@ -74,7 +75,7 @@ fun Dialpad(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(60.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(QuietSpacing.x3)
         ) {
             DigitButton(
                 digit = '4',
@@ -105,7 +106,7 @@ fun Dialpad(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(60.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(QuietSpacing.x3)
         ) {
             DigitButton(
                 digit = '7',
@@ -136,7 +137,7 @@ fun Dialpad(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(60.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(QuietSpacing.x3)
         ) {
             DigitButton(
                 digit = '*',

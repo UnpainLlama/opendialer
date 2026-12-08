@@ -112,11 +112,11 @@ private val darkScheme = darkColorScheme(
 )
 
 private val quietShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(20.dp),
-    extraLarge = RoundedCornerShape(24.dp),
+    extraSmall = RoundedCornerShape(QuietRadii.small),
+    small = RoundedCornerShape(QuietRadii.medium),
+    medium = RoundedCornerShape(QuietRadii.large),
+    large = RoundedCornerShape(QuietRadii.extraLarge),
+    extraLarge = RoundedCornerShape(QuietRadii.dialog),
 )
 
 private val quietTypography = Typography(
