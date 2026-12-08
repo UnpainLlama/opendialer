@@ -161,9 +161,9 @@ private fun UpdateChecksSection(enabled: Boolean, onEnabledChange: (Boolean) -> 
     )
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.5.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         onClick = { onEnabledChange(!enabled) },
     ) {
         Row(
@@ -195,10 +195,10 @@ private fun SettingsSection(title: String, items: List<SettingsListItem>) {
             description = item.description,
             onClick = item.onClick,
             shape = RoundedCornerShape(
-                topStart = if (index == 0) 20.dp else 2.dp,
-                topEnd = if (index == 0) 20.dp else 2.dp,
-                bottomStart = if (index == items.lastIndex) 20.dp else 2.dp,
-                bottomEnd = if (index == items.lastIndex) 20.dp else 2.dp
+                topStart = if (index == 0) 16.dp else 2.dp,
+                topEnd = if (index == 0) 16.dp else 2.dp,
+                bottomStart = if (index == items.lastIndex) 16.dp else 2.dp,
+                bottomEnd = if (index == items.lastIndex) 16.dp else 2.dp
             )
         )
     }
@@ -209,14 +209,14 @@ private fun SettingsCard(
     title: String,
     description: String?,
     onClick: () -> Unit,
-    shape: RoundedCornerShape = RoundedCornerShape(20.dp)
+    shape: RoundedCornerShape = RoundedCornerShape(16.dp)
 ) {
     Card(
         modifier = Modifier.fillMaxWidth().padding(vertical = 1.dp),
         onClick = onClick,
         shape = shape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.5.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)

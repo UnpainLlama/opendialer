@@ -36,14 +36,14 @@ fun Dialpad(
     modifier: Modifier = Modifier
 ) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = modifier.fillMaxWidth()
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(60.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             DigitButton(
                 digit = '1',
@@ -74,7 +74,7 @@ fun Dialpad(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(60.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             DigitButton(
                 digit = '4',
@@ -105,7 +105,7 @@ fun Dialpad(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(60.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             DigitButton(
                 digit = '7',
@@ -136,7 +136,7 @@ fun Dialpad(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(60.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             DigitButton(
                 digit = '*',
@@ -205,7 +205,7 @@ private fun RowScope.DigitButton(
                     }
                 }
             ),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = ButtonDefaults.shape
     ) {
 

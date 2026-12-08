@@ -107,14 +107,14 @@ fun IncomingCallControls(
                     IconButton(
                         onClick = onHangup,
                         colors = IconButtonDefaults.iconButtonColors(
-                            containerColor = MaterialTheme.colorScheme.error
+                            containerColor = LocalCustomColorsScheme.current.danger
                         ),
                         modifier = Modifier.size(60.dp)
                     ) {
                         AppIcon(
                             icon = icons.hangup,
                             contentDescription = declineDescription,
-                            tint = Color.White,
+                            tint = LocalCustomColorsScheme.current.onDanger,
                             modifier = Modifier.size(24.dp)
                         )
                     }
@@ -136,7 +136,7 @@ fun IncomingCallControls(
                         AppIcon(
                             icon = icons.phone,
                             contentDescription = answerDescription,
-                            tint = Color.White,
+                            tint = LocalCustomColorsScheme.current.onSuccess,
                             modifier = Modifier.size(24.dp)
                         )
                     }

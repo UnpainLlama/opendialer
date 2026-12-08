@@ -736,7 +736,7 @@ private fun Footer(
                 onClick = onCall,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = LocalCustomColorsScheme.current.success,
-                    contentColor = Color.White
+                    contentColor = LocalCustomColorsScheme.current.onSuccess
                 ),
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
